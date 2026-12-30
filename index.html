@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090914">
+
+  <title>AUXUS — Enter Another Reality</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #090914;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      background: linear-gradient(90deg, #a78bfa, #54d9ff);
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .tagline {
+      color: #9b9bb5;
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 42px;
+    }
+
+    .panel {
+      background: #141426;
+      border: 1px solid #292943;
+      border-radius: 20px;
+      padding: 30px 24px;
+      box-shadow: 0 15px 60px #0008;
+    }
+
+    h1 {
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      color: #9999b1;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .tabs button {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #343451;
+      border-radius: 10px;
+      background: transparent;
+      color: #aaaac2;
+      cursor: pointer;
+    }
+
+    .tabs button.active {
+      background: #7657d8;
+      color: white;
+      border-color: #7657d8;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 14px;
+      background: #0c0c1b;
+      border: 1px solid #30304c;
+      border-radius: 10px;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #9876ff;
+    }
+
+    .main-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #7957dc, #526eea);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .main-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .forgot {
+      display: block;
+      margin-top: 17px;
+      color: #a99aff;
+      font-size: 13px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    #message {
+      margin-top: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #a9a9c2;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: #65657d;
+      font-size: 12px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #dashboard {
+      margin-top: 20px;
+      padding: 25px;
+      border-radius: 14px;
+      background: #1b1b32;
+    }
+
+    #dashboard p {
+      color: #aaaac2;
+      margin: 12px 0;
+    }
+
+    @media(max-width: 420px) {
+      .panel {
+        padding: 25px 18px;
+      }
+
+      .logo {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="logo">AUXUS</div>
+
+    <p class="tagline">
+      THE WORLD IS NOT WHAT IT SEEMS.
+    </p>
+
+    <section class="panel" id="authPanel">
+
+      <h1 id="heading">Enter the unknown.</h1>
+
+      <p class="description" id="description">
+        A different reality is waiting.
+        Create your identity and begin exploring.
+      </p>
+
+      <div class="tabs">
+        <button id="loginTab" class="active" type="button">
+          Login
+        </button>
+
+        <button id="registerTab" type="button">
+          Register
+        </button>
+      </div>
+
+      <form id="authForm">
+
+        <input
+          type="text"
+          id="username"
+          placeholder="Choose a username"
+          autocomplete="username"
+          class="hidden"
+        >
+
+        <input
+          type="email"
+          id="email"
+          placeholder="Email address"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          autocomplete="current-password"
+          minlength="6"
+          required
+        >
+
+        <button class="main-btn" id="submitBtn" type="submit">
+          Enter AUXUS
+        </button>
+
+      </form>
+
+      <button class="forgot" id="forgotBtn" type="button">
+        Forgot password?
+      </button>
+
+      <p id="message" role="status" aria-live="polite"></p>
+
+    </section>
+
+    <section id="dashboard" class="hidden">
+
+      <h1>Welcome to AUXUS.</h1>
+
+      <p id="welcomeText"></p>
+
+      <p>Your journey begins here.</p>
+
+      <button class="main-btn" id="logoutBtn" type="button">
+        Sign out
+      </button>
+
+    </section>
+
+    <p class="footer">
+      AUXUS VIRTUAL UNIVERSE · FIRST ACCESS
+    </p>
+
+  </main>
+
+  <script type="module">
+
+    import { auth } from "./js/firebase.js";
+
+    import {
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      updateProfile,
+      sendPasswordResetEmail,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const form = document.getElementById("authForm");
+    const username = document.getElementById("username");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+
+    const loginTab = document.getElementById("loginTab");
+    const registerTab = document.getElementById("registerTab");
+
+    const heading = document.getElementById("heading");
+    const description = document.getElementById("description");
+    const submitBtn = document.getElementById("submitBtn");
+    const message = document.getElementById("message");
+
+    const authPanel = document.getElementById("authPanel");
+    const dashboard = document.getElementById("dashboard");
+    const welcomeText = document.getElementById("welcomeText");
+
+    const forgotBtn = document.getElementById("forgotBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    let isRegistering = false;
+
+    function showMessage(text, success = false) {
+      message.textContent = text;
+      message.style.color = success ? "#71e6b1" : "#ff9999";
+    }
+
+    function setMode(registering) {
+      isRegistering = registering;
+
+      loginTab.classList.toggle("active", !registering);
+      registerTab.classList.toggle("active", registering);
+
+      username.classList.toggle("hidden", !registering);
+      username.required = registering;
+
+      heading.textContent = registering
+        ? "Create your identity."
+        : "Enter the unknown.";
+
+      description.textContent = registering
+        ? "Create your AUXUS player account."
+        : "Welcome back. Your world is waiting.";
+
+      submitBtn.textContent = registering
+        ? "Create account"
+        : "Enter AUXUS";
+
+      forgotBtn.classList.toggle("hidden", registering);
+
+      password.autocomplete = registering
+        ? "new-password"
+        : "current-password";
+
+      showMessage("");
+    }
+
+    loginTab.addEventListener("click", () => setMode(false));
+    registerTab.addEventListener("click", () => setMode(true));
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const emailValue = email.value.trim();
+      const passwordValue = password.value;
+
+      submitBtn.disabled = true;
+      showMessage("Please wait...");
+
+      try {
+
+        if (isRegistering) {
+
+          const name = username.value.trim();
+
+          if (name.length < 3) {
+            throw new Error("Username must contain at least 3 characters.");
+          }
+
+          const result = await createUserWithEmailAndPassword(
+            auth,
+            emailValue,
+            passwordValue
+          );
+
+          await updateProfile(result.user, {
+            displayName: name
+          });
+
+          showMessage(
+            "Your AUXUS account has been created!",
+            true
+          );
+
+        } else {
+
+          await signInWithEmailAndPassword(
+            auth,
+            emailValue,
+            passwordValue
+          );
+
+          showMessage("Login successful!", true);
+        }
+
+      } catch (error) {
+
+        const errors = {
+          "auth/email-already-in-use":
+            "This email already has an account.",
+          "auth/invalid-email":
+            "Please enter a valid email address.",
+          "auth/weak-password":
+            "Choose a stronger password.",
+          "auth/invalid-credential":
+            "Incorrect email or password.",
+          "auth/network-request-failed":
+            "Network error. Check your connection.",
+          "auth/too-many-requests":
+            "Too many attempts. Please try again later."
+        };
+
+        showMessage(
+          errors[error.code] || error.message
+        );
+
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    forgotBtn.addEventListener("click", async () => {
+
+      const emailValue = email.value.trim();
+
+      if (!emailValue) {
+        showMessage("Enter your email address first.");
+        return;
+      }
+
+      try {
+        await sendPasswordResetEmail(auth, emailValue);
+
+        showMessage(
+          "Password reset instructions have been sent.",
+          true
+        );
+
+      } catch (error) {
+        showMessage(error.message);
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+
+      if (user) {
+
+        authPanel.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+
+        welcomeText.textContent =
+          "Welcome, " + (user.displayName || "Explorer");
+
+      } else {
+
+        dashboard.classList.add("hidden");
+        authPanel.classList.remove("hidden");
+
+      }
+    });
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="AUXUS — Beyond the Known. Enter Veyra City.">
+  <title>AUXUS | Beyond the Known</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue: #91caff;
+      --purple: #a38aff;
+      --background: #070c17;
+      --panel: #101b2d;
+    }
+
+    body {
+      background: var(--background);
+      color: #fff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* LANDING PAGE */
+
+    .scene {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 75%, #263f69 0%, transparent 55%),
+        linear-gradient(180deg, #050914 0%, #101c35 65%, #080d18 100%);
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(#fff 1px, transparent 1.5px);
+      background-size: 65px 65px;
+      opacity: .25;
+      animation: starsMove 30s linear infinite;
+    }
+
+    @keyframes starsMove {
+      from { transform: translateY(0); }
+      to { transform: translateY(65px); }
+    }
+
+    /* CITY BUILDINGS */
+
+    .city {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 47%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      z-index: 1;
+    }
+
+    .building {
+      width: 10%;
+      position: relative;
+      background: linear-gradient(
+        90deg,
+        #0b1528,
+        #263e61,
+        #101b30
+      );
+      border-top: 2px solid #68a9e8;
+      box-shadow: 0 0 25px #4b91d833;
+    }
+
+    .building::after {
+      content: "";
+      position: absolute;
+      inset: 12px 8px;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0 12px,
+        #8acaff 13px,
+        transparent 15px
+      );
+      opacity: .5;
+      animation: buildingLights 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes buildingLights {
+      from { opacity: .2; }
+      to { opacity: .8; }
+    }
+
+    .building:nth-child(1) { height: 48%; }
+    .building:nth-child(2) { height: 70%; }
+    .building:nth-child(3) { height: 55%; }
+    .building:nth-child(4) { height: 95%; width: 13%; }
+    .building:nth-child(5) { height: 65%; }
+    .building:nth-child(6) { height: 83%; }
+    .building:nth-child(7) { height: 52%; }
+    .building:nth-child(8) { height: 72%; }
+
+    .cityFog {
+      position: absolute;
+      bottom: 0;
+      height: 45%;
+      width: 100%;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        transparent,
+        #080d18 95%
+      );
+    }
+
+    /* FLOATING PARTICLES */
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #a8dcff;
+      box-shadow: 0 0 12px #75baff;
+      animation: float 8s ease-in-out infinite;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+        opacity: .2;
+      }
+      50% {
+        transform: translateY(-90px);
+        opacity: 1;
+      }
+    }
+
+    /* MAIN CONTENT */
+
+    .content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 25px;
+      animation: reveal 1.8s ease both;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo {
+      font-size: clamp(48px, 13vw, 85px);
+      font-weight: 800;
+      letter-spacing: 13px;
+      text-shadow: 0 0 30px #75baff88;
+    }
+
+    .tagline {
+      color: var(--blue);
+      font-size: 12px;
+      letter-spacing: 6px;
+      margin-top: 12px;
+    }
+
+    .description {
+      color: #bdcce0;
+      max-width: 340px;
+      margin: 35px auto;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .enterButton {
+      padding: 17px 35px;
+      color: white;
+      background: #294a70aa;
+      border: 1px solid #91caff;
+      border-radius: 3px;
+      letter-spacing: 4px;
+      font-size: 12px;
+      box-shadow: 0 0 25px #529ee755;
+      transition: .3s;
+    }
+
+    .enterButton:hover {
+      background: #477bb5;
+      box-shadow: 0 0 35px #529ee799;
+      transform: scale(1.05);
+    }
+
+    .location {
+      color: #829fbe;
+      font-size: 10px;
+      letter-spacing: 4px;
+      margin-top: 40px;
+    }
+
+    /* AUTH SCREEN */
+
+    .authScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+      background: #070c17f5;
+    }
+
+    .authScreen.active {
+      display: flex;
+      animation: reveal .5s ease;
+    }
+
+    .authCard {
+      width: 100%;
+      max-width: 390px;
+      padding: 30px 24px;
+      background: var(--panel);
+      border: 1px solid #36516f;
+      border-radius: 12px;
+      box-shadow: 0 0 50px #397bb322;
+    }
+
+    .authCard h2 {
+      font-size: 28px;
+      letter-spacing: 6px;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: #9cb0ca;
+      text-align: center;
+      font-size: 13px;
+      margin: 13px 0 25px;
+    }
+
+    .authCard input {
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0;
+      color: white;
+      background: #091321;
+      border: 1px solid #354d6b;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .authCard input:focus {
+      border-color: var(--blue);
+    }
+
+    .authButton {
+      width: 100%;
+      padding: 15px;
+      margin-top: 12px;
+      color: #07101e;
+      background: var(--blue);
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .authButton:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .switchLink {
+      display: block;
+      text-align: center;
+      color: var(--blue);
+      margin-top: 20px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .backButton {
+      display: block;
+      margin: 22px auto 0;
+      background: none;
+      border: none;
+      color: #a6b9d3;
+    }
+
+    #message {
+      min-height: 20px;
+      margin-top: 12px;
+      font-size: 12px;
+      text-align: center;
+      color: #ffb6b6;
+      overflow-wrap: anywhere;
+    }
+
+    .successMessage {
+      color: #9ce8bb !important;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media(max-width: 480px) {
+      .city { height: 38%; }
+      .logo { letter-spacing: 8px; }
+      .description { font-size: 13px; }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CINEMATIC LANDING PAGE -->
+
+  <main class="scene">
+
+    <div class="stars"></div>
+
+    <div class="city">
+      <div class="building"></div>
+      <div class="building"></div>
+      <div class="building"></div>
+      <div class="building"></div>
+      <div class="building"></div>
+      <div class="building"></div>
+      <div class="building"></div>
+      <div class="building"></div>
+    </div>
+
+    <div class="cityFog"></div>
+
+    <section class="content">
+      <h1 class="logo">AUXUS</h1>
+
+      <p class="tagline">BEYOND THE KNOWN</p>
+
+      <p class="description">
+        The world you know is only the beginning.
+        <br>
+        Somewhere beyond it, another reality exists.
+      </p>
+
+      <button class="enterButton" id="enterButton">
+        ENTER AUXUS →
+      </button>
+
+      <p class="location">
+        VEYRA CITY · WORLD 001
+      </p>
+    </section>
+
+  </main>
+
+  <!-- SIGN IN AND REGISTRATION -->
+
+  <section class="authScreen" id="authScreen">
+
+    <div class="authCard">
+
+      <h2>AUXUS</h2>
+
+      <p class="subtitle" id="subtitle">
+        Your journey into Veyra City begins here.
+      </p>
+
+      <form id="authForm">
+
+        <input
+          id="displayName"
+          type="text"
+          placeholder="Your display name"
+          autocomplete="name"
+          class="hidden"
+        >
+
+        <input
+          id="email"
+          type="email"
+          placeholder="Email address"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          id="password"
+          type="password"
+          placeholder="Password"
+          autocomplete="current-password"
+          minlength="6"
+          required
+        >
+
+        <button
+          type="submit"
+          class="authButton"
+          id="submitButton"
+        >
+          SIGN IN
+        </button>
+
+      </form>
+
+      <div id="message"></div>
+
+      <div id="authLinks">
+        <span class="switchLink" id="switchMode">
+          New to AUXUS? Create an account
+        </span>
+
+        <span class="switchLink" id="resetPassword">
+          Forgot password?
+        </span>
+      </div>
+
+      <div id="loggedIn" class="hidden">
+        <p class="subtitle" id="welcomeText"></p>
+        <button class="authButton" id="logoutButton">
+          SIGN OUT
+        </button>
+      </div>
+
+      <button class="backButton" id="backButton">
+        ← Back to the city
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- FIREBASE AUTHENTICATION -->
+
+  <script type="module">
+
+    // firebase.js is in the ROOT folder.
+    import { auth } from "./firebase.js";
+
+    import {
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      updateProfile,
+      sendPasswordResetEmail,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const enterButton = document.getElementById("enterButton");
+    const authScreen = document.getElementById("authScreen");
+    const backButton = document.getElementById("backButton");
+
+    const authForm = document.getElementById("authForm");
+    const displayName = document.getElementById("displayName");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+
+    const submitButton = document.getElementById("submitButton");
+    const switchMode = document.getElementById("switchMode");
+    const resetPassword = document.getElementById("resetPassword");
+
+    const message = document.getElementById("message");
+    const subtitle = document.getElementById("subtitle");
+
+    const authLinks = document.getElementById("authLinks");
+    const loggedIn = document.getElementById("loggedIn");
+    const welcomeText = document.getElementById("welcomeText");
+
+    let isRegistering = false;
+
+    // Open authentication screen.
+    enterButton.addEventListener("click", () => {
+      authScreen.classList.add("active");
+    });
+
+    // Return to landing page.
+    backButton.addEventListener("click", () => {
+      authScreen.classList.remove("active");
+    });
+
+    // Switch between registration and login.
+    switchMode.addEventListener("click", () => {
+
+      isRegistering = !isRegistering;
+
+      displayName.classList.toggle("hidden", !isRegistering);
+      displayName.required = isRegistering;
+
+      submitButton.textContent = isRegistering
+        ? "CREATE ACCOUNT"
+        : "SIGN IN";
+
+      switchMode.textContent = isRegistering
+        ? "Already registered? Sign in"
+        : "New to AUXUS? Create an account";
+
+      subtitle.textContent = isRegistering
+        ? "Create your identity in AUXUS."
+        : "Your journey into Veyra City begins here.";
+
+      message.textContent = "";
+    });
+
+    // Registration and sign in.
+    authForm.addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      message.classList.remove("successMessage");
+      message.textContent = "Connecting to AUXUS...";
+
+      submitButton.disabled = true;
+
+      try {
+
+        if (isRegistering) {
+
+          const name = displayName.value.trim();
+
+          if (!name) {
+            throw new Error("Enter your display name.");
+          }
+
+          const result = await createUserWithEmailAndPassword(
+            auth,
+            email.value.trim(),
+            password.value
+          );
+
+          await updateProfile(result.user, {
+            displayName: name
+          });
+
+          message.classList.add("successMessage");
+          message.textContent = "Your AUXUS identity has been created.";
+
+        } else {
+
+          await signInWithEmailAndPassword(
+            auth,
+            email.value.trim(),
+            password.value
+          );
+
+          message.classList.add("successMessage");
+          message.textContent = "Welcome back.";
+
+        }
+
+      } catch (error) {
+
+        const errors = {
+          "auth/email-already-in-use":
+            "This email already has an AUXUS account.",
+          "auth/invalid-email":
+            "Enter a valid email address.",
+          "auth/weak-password":
+            "Choose a stronger password.",
+          "auth/invalid-credential":
+            "Incorrect email or password.",
+          "auth/network-request-failed":
+            "Network error. Check your connection."
+        };
+
+        message.textContent =
+          errors[error.code] || error.message;
+
+      } finally {
+
+        submitButton.disabled = false;
+
+      }
+
+    });
+
+    // Password reset.
+    resetPassword.addEventListener("click", async () => {
+
+      const userEmail = email.value.trim();
+
+      if (!userEmail) {
+        message.textContent = "Enter your email address first.";
+        return;
+      }
+
+      try {
+
+        await sendPasswordResetEmail(auth, userEmail);
+
+        message.classList.add("successMessage");
+        message.textContent = "Password reset email sent.";
+
+      } catch (error) {
+
+        message.classList.remove("successMessage");
+        message.textContent = error.message;
+
+      }
+
+    });
+
+    // Authentication state.
+    onAuthStateChanged(auth, (user) => {
+
+      if (user) {
+
+        authForm.classList.add("hidden");
+        authLinks.classList.add("hidden");
+        loggedIn.classList.remove("hidden");
+
+        welcomeText.textContent =
+          `Welcome to AUXUS, ${user.displayName || user.email}.`;
+
+        subtitle.textContent = "Your identity is recognised.";
+
+      } else {
+
+        authForm.classList.remove("hidden");
+        authLinks.classList.remove("hidden");
+        loggedIn.classList.add("hidden");
+
+        subtitle.textContent =
+          "Your journey into Veyra City begins here.";
+
+      }
+
+    });
+
+    // Sign out.
+    document.getElementById("logoutButton")
+      .addEventListener("click", async () => {
+
+        try {
+          await signOut(auth);
+          message.textContent = "You have signed out.";
+        } catch (error) {
+          message.textContent = error.message;
+        }
+
+      });
+
+    // Atmospheric floating particles.
+    const scene = document.querySelector(".scene");
+
+    for (let i = 0; i < 35; i++) {
+
+      const particle = document.createElement("div");
+
+      particle.className = "particle";
+      particle.style.left = Math.random() * 100 + "%";
+      particle.style.top = Math.random() * 100 + "%";
+      particle.style.animationDelay = Math.random() * 8 + "s";
+
+      scene.appendChild(particle);
+
+    }
+
+  </script>
+
+</body>
+</html>

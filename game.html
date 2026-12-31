@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <title>AUXUS | Apartment 07</title>
+
+  <link rel="stylesheet" href="./css/game.css">
+
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+</head>
+
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="game-ui">
+      <header class="top-bar">
+        <div class="brand">AUXUS <span>BEYOND THE KNOWN</span></div>
+        <div class="location">VEYRA CITY · APARTMENT 07</div>
+      </header>
+
+      <div id="message">Welcome to Apartment 07</div>
+
+      <div id="controls">
+        <div id="joystick">
+          <div id="joystick-knob"></div>
+        </div>
+        <button id="look-left">↶</button>
+        <button id="look-right">↷</button>
+        <button id="interact">INTERACT</button>
+      </div>
+
+      <div class="desktop-help">
+        WASD — MOVE &nbsp; | &nbsp; MOUSE — LOOK &nbsp; | &nbsp; E — INTERACT
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/game.js"></script>
+</body>
+</html>

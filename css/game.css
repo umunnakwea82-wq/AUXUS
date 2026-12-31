@@ -1,0 +1,147 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #080b18;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+#game-container {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+}
+
+#game-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(#050814cc, transparent);
+}
+
+.brand {
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 18px;
+}
+
+.brand span {
+  display: block;
+  font-size: 8px;
+  color: #a8a6d9;
+  margin-top: 5px;
+  letter-spacing: 2px;
+}
+
+.location {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #c8c8e8;
+}
+
+#message {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  background: #080b18b8;
+  border: 1px solid #8a7aff66;
+  border-radius: 8px;
+  font-size: 12px;
+  text-align: center;
+}
+
+#controls {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  width: 100%;
+  padding: 0 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+#joystick {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #ffffff20;
+  border: 2px solid #ffffff50;
+  position: relative;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#joystick-knob {
+  width: 44px;
+  height: 44px;
+  position: absolute;
+  top: 31px;
+  left: 31px;
+  border-radius: 50%;
+  background: #a18affbb;
+  border: 1px solid white;
+}
+
+#look-left, #look-right, #interact {
+  pointer-events: auto;
+  border: 1px solid #a18aff88;
+  background: #15152dcc;
+  color: white;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 18px;
+  touch-action: none;
+}
+
+#interact {
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 17px;
+}
+
+.desktop-help {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  color: #ffffff99;
+  white-space: nowrap;
+}
+
+@media (min-width: 800px) {
+  #controls {
+    display: none;
+  }
+}
